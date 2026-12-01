@@ -91,6 +91,7 @@ namespace Pulumi.Pagerduty
         /// **Deprecated** (Optional) Default (and only supported) value is `BusinessService`.
         /// </summary>
         [Output("type")]
+        [Obsolete(@"This will become a computed attribute in the next major release.")]
         public Output<string> Type { get; private set; } = null!;
 
 
@@ -168,6 +169,7 @@ namespace Pulumi.Pagerduty
         /// **Deprecated** (Optional) Default (and only supported) value is `BusinessService`.
         /// </summary>
         [Input("type")]
+        [Obsolete(@"This will become a computed attribute in the next major release.")]
         public Input<string>? Type { get; set; }
 
         public BusinessServiceArgs()
@@ -226,6 +228,7 @@ namespace Pulumi.Pagerduty
         /// **Deprecated** (Optional) Default (and only supported) value is `BusinessService`.
         /// </summary>
         [Input("type")]
+        [Obsolete(@"This will become a computed attribute in the next major release.")]
         public Input<string>? Type { get; set; }
 
         public BusinessServiceState()

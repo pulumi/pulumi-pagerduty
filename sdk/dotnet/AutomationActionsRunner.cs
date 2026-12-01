@@ -75,6 +75,7 @@ namespace Pulumi.Pagerduty
         /// (Optional) The last time runner has been seen. Represented as an ISO 8601 timestamp.
         /// </summary>
         [Output("lastSeen")]
+        [Obsolete(@"This field will be set as Computed-only in a future version. The LastSeen timestamp is provided by the API but should not be managed by Terraform as it represents runtime state.")]
         public Output<string> LastSeen { get; private set; } = null!;
 
         /// <summary>
@@ -167,6 +168,7 @@ namespace Pulumi.Pagerduty
         /// (Optional) The last time runner has been seen. Represented as an ISO 8601 timestamp.
         /// </summary>
         [Input("lastSeen")]
+        [Obsolete(@"This field will be set as Computed-only in a future version. The LastSeen timestamp is provided by the API but should not be managed by Terraform as it represents runtime state.")]
         public Input<string>? LastSeen { get; set; }
 
         /// <summary>
@@ -227,6 +229,7 @@ namespace Pulumi.Pagerduty
         /// (Optional) The last time runner has been seen. Represented as an ISO 8601 timestamp.
         /// </summary>
         [Input("lastSeen")]
+        [Obsolete(@"This field will be set as Computed-only in a future version. The LastSeen timestamp is provided by the API but should not be managed by Terraform as it represents runtime state.")]
         public Input<string>? LastSeen { get; set; }
 
         /// <summary>

@@ -60,8 +60,9 @@ namespace Pulumi.Pagerduty
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["environmentValue"] = .Where(field =&gt; field.Name == "environment").Select(field =&gt; 
-        ///         {
+        ///         ["environmentValue"] = .Where(field =&gt; {
+        ///             return field.Name == "environment";
+        ///         }).Select(field =&gt; {
         ///             return field.Value;
         ///         }).ToList()[0],
         ///     };
@@ -120,8 +121,9 @@ namespace Pulumi.Pagerduty
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["environmentValue"] = .Where(field =&gt; field.Name == "environment").Select(field =&gt; 
-        ///         {
+        ///         ["environmentValue"] = .Where(field =&gt; {
+        ///             return field.Name == "environment";
+        ///         }).Select(field =&gt; {
         ///             return field.Value;
         ///         }).ToList()[0],
         ///     };
@@ -180,8 +182,9 @@ namespace Pulumi.Pagerduty
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["environmentValue"] = .Where(field =&gt; field.Name == "environment").Select(field =&gt; 
-        ///         {
+        ///         ["environmentValue"] = .Where(field =&gt; {
+        ///             return field.Name == "environment";
+        ///         }).Select(field =&gt; {
         ///             return field.Value;
         ///         }).ToList()[0],
         ///     };

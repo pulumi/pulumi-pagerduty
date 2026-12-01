@@ -48,6 +48,7 @@ namespace Pulumi.Pagerduty.Outputs
         /// <summary>
         /// The ID of a Set from this Service Orchestration whose rules you also want to use with events that match this rule.
         /// </summary>
+        [Obsolete(@"The 'route_to' attribute is no longer supported for catch-all rules.")]
         public readonly string? RouteTo;
         /// <summary>
         /// sets Severity of the resulting alert. Allowed values are: `Info`, `Error`, `Warning`, `Critical`
@@ -102,7 +103,9 @@ namespace Pulumi.Pagerduty.Outputs
             IncidentCustomFieldUpdates = incidentCustomFieldUpdates;
             PagerdutyAutomationAction = pagerdutyAutomationAction;
             Priority = priority;
+#pragma warning disable CS0618
             RouteTo = routeTo;
+#pragma warning restore CS0618
             Severity = severity;
             Suppress = suppress;
             Suspend = suspend;

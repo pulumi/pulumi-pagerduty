@@ -93,18 +93,22 @@ namespace Pulumi.Pagerduty
         /// (Deprecated) Defines how alerts on this service will be automatically grouped into incidents. Note that the alert grouping features are available only on certain plans. If not set, each alert will create a separate incident; If value is set to `Time`: All alerts within a specified duration will be grouped into the same incident. This duration is set in the `AlertGroupingTimeout` setting (described below). Available on Standard, Enterprise, and Event Intelligence plans; If value is set to `Intelligent` - Alerts will be intelligently grouped based on a machine learning model that looks at the alert summary, timing, and the history of grouped alerts. Available on Enterprise and Event Intelligence plan. This field is deprecated, use `alert_grouping_parameters.type` instead,
         /// </summary>
         [Output("alertGrouping")]
+        [Obsolete(@"Use `alert_grouping_parameters.type`")]
         public Output<string> AlertGrouping { get; private set; } = null!;
 
         /// <summary>
         /// (Deprecated) Defines how alerts on this service will be automatically grouped into incidents. Note that the alert grouping features are available only on certain plans. If not set, each alert will create a separate incident. Instructions on how to migrate this configuration to `pagerduty.AlertGroupingSetting` resource can be found here.
         /// </summary>
         [Output("alertGroupingParameters")]
+        [Obsolete(@"Use a resource `pagerduty.AlertGroupingSetting` instead.
+Follow the migration guide at https://registry.terraform.io/providers/PagerDuty/pagerduty/latest/docs/resources/alert_grouping_setting#migration-from-alert_grouping_parameters")]
         public Output<Outputs.ServiceAlertGroupingParameters?> AlertGroupingParameters { get; private set; } = null!;
 
         /// <summary>
         /// (Deprecated) The duration in minutes within which to automatically group incoming alerts. This setting applies only when `AlertGrouping` is set to `Time`. To continue grouping alerts until the incident is resolved, set this value to `0`. This field is deprecated, use `alert_grouping_parameters.config.timeout` instead,
         /// </summary>
         [Output("alertGroupingTimeout")]
+        [Obsolete(@"Use `alert_grouping_parameters.config.timeout`")]
         public Output<string> AlertGroupingTimeout { get; private set; } = null!;
 
         /// <summary>
@@ -148,6 +152,7 @@ namespace Pulumi.Pagerduty
         public Output<Outputs.ServiceIncidentUrgencyRule> IncidentUrgencyRule { get; private set; } = null!;
 
         [Output("lastIncidentTimestamp")]
+        [Obsolete(@"The LastIncidentTimestamp attribute is no longer set as it caused persistent drift in plan output. Use data.pagerduty_service if you need this value.")]
         public Output<string> LastIncidentTimestamp { get; private set; } = null!;
 
         /// <summary>
@@ -166,6 +171,7 @@ namespace Pulumi.Pagerduty
         public Output<ImmutableArray<Outputs.ServiceScheduledAction>> ScheduledActions { get; private set; } = null!;
 
         [Output("status")]
+        [Obsolete(@"The status attribute is no longer set as it caused persistent drift in plan output. Use data.pagerduty_service if you need this value.")]
         public Output<string> Status { get; private set; } = null!;
 
         [Output("supportHours")]
@@ -239,18 +245,22 @@ namespace Pulumi.Pagerduty
         /// (Deprecated) Defines how alerts on this service will be automatically grouped into incidents. Note that the alert grouping features are available only on certain plans. If not set, each alert will create a separate incident; If value is set to `Time`: All alerts within a specified duration will be grouped into the same incident. This duration is set in the `AlertGroupingTimeout` setting (described below). Available on Standard, Enterprise, and Event Intelligence plans; If value is set to `Intelligent` - Alerts will be intelligently grouped based on a machine learning model that looks at the alert summary, timing, and the history of grouped alerts. Available on Enterprise and Event Intelligence plan. This field is deprecated, use `alert_grouping_parameters.type` instead,
         /// </summary>
         [Input("alertGrouping")]
+        [Obsolete(@"Use `alert_grouping_parameters.type`")]
         public Input<string>? AlertGrouping { get; set; }
 
         /// <summary>
         /// (Deprecated) Defines how alerts on this service will be automatically grouped into incidents. Note that the alert grouping features are available only on certain plans. If not set, each alert will create a separate incident. Instructions on how to migrate this configuration to `pagerduty.AlertGroupingSetting` resource can be found here.
         /// </summary>
         [Input("alertGroupingParameters")]
+        [Obsolete(@"Use a resource `pagerduty.AlertGroupingSetting` instead.
+Follow the migration guide at https://registry.terraform.io/providers/PagerDuty/pagerduty/latest/docs/resources/alert_grouping_setting#migration-from-alert_grouping_parameters")]
         public Input<Inputs.ServiceAlertGroupingParametersArgs>? AlertGroupingParameters { get; set; }
 
         /// <summary>
         /// (Deprecated) The duration in minutes within which to automatically group incoming alerts. This setting applies only when `AlertGrouping` is set to `Time`. To continue grouping alerts until the incident is resolved, set this value to `0`. This field is deprecated, use `alert_grouping_parameters.config.timeout` instead,
         /// </summary>
         [Input("alertGroupingTimeout")]
+        [Obsolete(@"Use `alert_grouping_parameters.config.timeout`")]
         public Input<string>? AlertGroupingTimeout { get; set; }
 
         /// <summary>
@@ -329,18 +339,22 @@ namespace Pulumi.Pagerduty
         /// (Deprecated) Defines how alerts on this service will be automatically grouped into incidents. Note that the alert grouping features are available only on certain plans. If not set, each alert will create a separate incident; If value is set to `Time`: All alerts within a specified duration will be grouped into the same incident. This duration is set in the `AlertGroupingTimeout` setting (described below). Available on Standard, Enterprise, and Event Intelligence plans; If value is set to `Intelligent` - Alerts will be intelligently grouped based on a machine learning model that looks at the alert summary, timing, and the history of grouped alerts. Available on Enterprise and Event Intelligence plan. This field is deprecated, use `alert_grouping_parameters.type` instead,
         /// </summary>
         [Input("alertGrouping")]
+        [Obsolete(@"Use `alert_grouping_parameters.type`")]
         public Input<string>? AlertGrouping { get; set; }
 
         /// <summary>
         /// (Deprecated) Defines how alerts on this service will be automatically grouped into incidents. Note that the alert grouping features are available only on certain plans. If not set, each alert will create a separate incident. Instructions on how to migrate this configuration to `pagerduty.AlertGroupingSetting` resource can be found here.
         /// </summary>
         [Input("alertGroupingParameters")]
+        [Obsolete(@"Use a resource `pagerduty.AlertGroupingSetting` instead.
+Follow the migration guide at https://registry.terraform.io/providers/PagerDuty/pagerduty/latest/docs/resources/alert_grouping_setting#migration-from-alert_grouping_parameters")]
         public Input<Inputs.ServiceAlertGroupingParametersGetArgs>? AlertGroupingParameters { get; set; }
 
         /// <summary>
         /// (Deprecated) The duration in minutes within which to automatically group incoming alerts. This setting applies only when `AlertGrouping` is set to `Time`. To continue grouping alerts until the incident is resolved, set this value to `0`. This field is deprecated, use `alert_grouping_parameters.config.timeout` instead,
         /// </summary>
         [Input("alertGroupingTimeout")]
+        [Obsolete(@"Use `alert_grouping_parameters.config.timeout`")]
         public Input<string>? AlertGroupingTimeout { get; set; }
 
         /// <summary>
@@ -384,6 +398,7 @@ namespace Pulumi.Pagerduty
         public Input<Inputs.ServiceIncidentUrgencyRuleGetArgs>? IncidentUrgencyRule { get; set; }
 
         [Input("lastIncidentTimestamp")]
+        [Obsolete(@"The LastIncidentTimestamp attribute is no longer set as it caused persistent drift in plan output. Use data.pagerduty_service if you need this value.")]
         public Input<string>? LastIncidentTimestamp { get; set; }
 
         /// <summary>
@@ -407,6 +422,7 @@ namespace Pulumi.Pagerduty
         }
 
         [Input("status")]
+        [Obsolete(@"The status attribute is no longer set as it caused persistent drift in plan output. Use data.pagerduty_service if you need this value.")]
         public Input<string>? Status { get; set; }
 
         [Input("supportHours")]

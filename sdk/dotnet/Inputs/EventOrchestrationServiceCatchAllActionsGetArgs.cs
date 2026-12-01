@@ -76,6 +76,7 @@ namespace Pulumi.Pagerduty.Inputs
         /// The ID of a Set from this Service Orchestration whose rules you also want to use with events that match this rule.
         /// </summary>
         [Input("routeTo")]
+        [Obsolete(@"The 'route_to' attribute is no longer supported for catch-all rules.")]
         public Input<string>? RouteTo { get; set; }
 
         /// <summary>

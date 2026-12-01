@@ -22,18 +22,12 @@ The Pagerduty provider is available as a package in all Pulumi languages:
 Use the navigation to the left to read about the available resources.
 ## Example Usage
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-config:
-    pagerduty:token:
-        value: 'TODO: var.pagerduty_token'
-
+```bash
+pulumi config set pagerduty:token <pagerduty_token>
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as pagerduty from "@pulumi/pagerduty";
@@ -57,16 +51,6 @@ const earlineEngineering = new pagerduty.TeamMembership("earline_engineering", {
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-config:
-    pagerduty:token:
-        value: 'TODO: var.pagerduty_token'
-
-```
-
 ```python
 import pulumi
 import pulumi_pagerduty as pagerduty
@@ -87,16 +71,6 @@ earline_engineering = pagerduty.TeamMembership("earline_engineering",
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-config:
-    pagerduty:token:
-        value: 'TODO: var.pagerduty_token'
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -132,16 +106,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-config:
-    pagerduty:token:
-        value: 'TODO: var.pagerduty_token'
-
-```
-
 ```go
 package main
 
@@ -184,16 +148,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-config:
-    pagerduty:token:
-        value: 'TODO: var.pagerduty_token'
-
-```
-
-```yaml
 resources:
   # Create a PagerDuty team
   engineering:
@@ -218,16 +172,6 @@ resources:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-config:
-    pagerduty:token:
-        value: 'TODO: var.pagerduty_token'
-
-```
-
 ```java
 package generated_program;
 
@@ -333,15 +277,14 @@ The `useAppOauthScopedToken` input has the following nested fields:
 * `pdSubdomain` - (Required) Your PagerDuty account subdomain; i.e: If the *URL* shown by the Browser when you are in your PagerDuty account is some like: <https://acme.pagerduty.com>, then your PagerDuty subdomain is `acme`. It can also be sourced from the `PAGERDUTY_SUBDOMAIN` environment variable.
 ## Example using App Oauth scoped token
 
-{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
-{{% choosable language typescript %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: nodejs
-
+```bash
+pulumi config set --path 'pagerduty:useAppOauthScopedToken.pdClientId' <pd_client_id>
+pulumi config set --path 'pagerduty:useAppOauthScopedToken.pdClientSecret' <pd_client_secret>
+pulumi config set --path 'pagerduty:useAppOauthScopedToken.pdSubdomain' <pd_subdomain>
 ```
 
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
 ```typescript
 import * as pulumi from "@pulumi/pulumi";
 import * as pagerduty from "@pulumi/pagerduty";
@@ -365,13 +308,6 @@ const earlineEngineering = new pagerduty.TeamMembership("earline_engineering", {
 
 {{% /choosable %}}
 {{% choosable language python %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: python
-
-```
-
 ```python
 import pulumi
 import pulumi_pagerduty as pagerduty
@@ -392,13 +328,6 @@ earline_engineering = pagerduty.TeamMembership("earline_engineering",
 
 {{% /choosable %}}
 {{% choosable language csharp %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: dotnet
-
-```
-
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
@@ -434,13 +363,6 @@ return await Deployment.RunAsync(() =>
 
 {{% /choosable %}}
 {{% choosable language go %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: go
-
-```
-
 ```go
 package main
 
@@ -483,13 +405,6 @@ func main() {
 {{% /choosable %}}
 {{% choosable language yaml %}}
 ```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: yaml
-
-```
-
-```yaml
 resources:
   # Create a PagerDuty team
   engineering:
@@ -514,13 +429,6 @@ resources:
 
 {{% /choosable %}}
 {{% choosable language java %}}
-```yaml
-# Pulumi.yaml provider configuration file
-name: configuration-example
-runtime: java
-
-```
-
 ```java
 package generated_program;
 

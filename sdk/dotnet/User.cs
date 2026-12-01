@@ -114,6 +114,7 @@ namespace Pulumi.Pagerduty
         /// A list of teams the user should belong to. Please use `pagerduty.TeamMembership` instead.
         /// </summary>
         [Output("teams")]
+        [Obsolete(@"Use the 'pagerduty_team_membership' resource instead.")]
         public Output<ImmutableArray<string>> Teams { get; private set; } = null!;
 
         /// <summary>

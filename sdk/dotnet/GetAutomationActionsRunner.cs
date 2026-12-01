@@ -103,6 +103,7 @@ namespace Pulumi.Pagerduty
         /// (Optional) The last time runner has been seen. Represented as an ISO 8601 timestamp.
         /// </summary>
         [Input("lastSeen")]
+        [Obsolete(@"This field will be set as Computed-only in a future version. The LastSeen timestamp represents runtime state and may not be consistently available.")]
         public string? LastSeen { get; set; }
 
         /// <summary>
@@ -135,6 +136,7 @@ namespace Pulumi.Pagerduty
         /// (Optional) The last time runner has been seen. Represented as an ISO 8601 timestamp.
         /// </summary>
         [Input("lastSeen")]
+        [Obsolete(@"This field will be set as Computed-only in a future version. The LastSeen timestamp represents runtime state and may not be consistently available.")]
         public Input<string>? LastSeen { get; set; }
 
         /// <summary>
@@ -168,6 +170,7 @@ namespace Pulumi.Pagerduty
         /// <summary>
         /// (Optional) The last time runner has been seen. Represented as an ISO 8601 timestamp.
         /// </summary>
+        [Obsolete(@"This field will be set as Computed-only in a future version. The LastSeen timestamp represents runtime state and may not be consistently available.")]
         public readonly string LastSeen;
         /// <summary>
         /// The name of the found runner.
@@ -207,7 +210,9 @@ namespace Pulumi.Pagerduty
             CreationTime = creationTime;
             Description = description;
             Id = id;
+#pragma warning disable CS0618
             LastSeen = lastSeen;
+#pragma warning restore CS0618
             Name = name;
             RunbookBaseUri = runbookBaseUri;
             RunnerType = runnerType;

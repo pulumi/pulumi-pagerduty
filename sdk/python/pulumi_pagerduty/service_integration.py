@@ -774,7 +774,7 @@ class ServiceIntegration(pulumi.CustomResource):
             __props__.__dict__["email_parsers"] = email_parsers
             __props__.__dict__["email_parsing_fallback"] = email_parsing_fallback
             __props__.__dict__["integration_email"] = integration_email
-            __props__.__dict__["integration_key"] = integration_key
+            __props__.__dict__["integration_key"] = None if integration_key is None else pulumi.Output.secret(integration_key)
             __props__.__dict__["name"] = name
             if service is None and not opts.urn:
                 raise TypeError("Missing required property 'service'")
@@ -782,6 +782,8 @@ class ServiceIntegration(pulumi.CustomResource):
             __props__.__dict__["type"] = type
             __props__.__dict__["vendor"] = vendor
             __props__.__dict__["html_url"] = None
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["integrationKey"])
+        opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(ServiceIntegration, __self__).__init__(
             'pagerduty:index/serviceIntegration:ServiceIntegration',
             resource_name,

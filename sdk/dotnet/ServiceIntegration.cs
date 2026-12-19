@@ -310,6 +310,10 @@ namespace Pulumi.Pagerduty
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                AdditionalSecretOutputs =
+                {
+                    "integrationKey",
+                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -373,11 +377,21 @@ namespace Pulumi.Pagerduty
         [Input("integrationEmail")]
         public Input<string>? IntegrationEmail { get; set; }
 
+        [Input("integrationKey")]
+        private Input<string>? _integrationKey;
+
         /// <summary>
         /// (Deprecated) This is the unique key used to route events to this integration when received via the PagerDuty Events API.
         /// </summary>
-        [Input("integrationKey")]
-        public Input<string>? IntegrationKey { get; set; }
+        public Input<string>? IntegrationKey
+        {
+            get => _integrationKey;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _integrationKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         /// <summary>
         /// The name of the service integration.
@@ -469,11 +483,21 @@ namespace Pulumi.Pagerduty
         [Input("integrationEmail")]
         public Input<string>? IntegrationEmail { get; set; }
 
+        [Input("integrationKey")]
+        private Input<string>? _integrationKey;
+
         /// <summary>
         /// (Deprecated) This is the unique key used to route events to this integration when received via the PagerDuty Events API.
         /// </summary>
-        [Input("integrationKey")]
-        public Input<string>? IntegrationKey { get; set; }
+        public Input<string>? IntegrationKey
+        {
+            get => _integrationKey;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _integrationKey = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         /// <summary>
         /// The name of the service integration.

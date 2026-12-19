@@ -275,7 +275,7 @@ export class ServiceIntegration extends pulumi.CustomResource {
             resourceInputs["emailParsers"] = args?.emailParsers;
             resourceInputs["emailParsingFallback"] = args?.emailParsingFallback;
             resourceInputs["integrationEmail"] = args?.integrationEmail;
-            resourceInputs["integrationKey"] = args?.integrationKey;
+            resourceInputs["integrationKey"] = args?.integrationKey ? pulumi.secret(args.integrationKey) : undefined;
             resourceInputs["name"] = args?.name;
             resourceInputs["service"] = args?.service;
             resourceInputs["type"] = args?.type;
@@ -283,6 +283,8 @@ export class ServiceIntegration extends pulumi.CustomResource {
             resourceInputs["htmlUrl"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
+        const secretOpts = { additionalSecretOutputs: ["integrationKey"] };
+        opts = pulumi.mergeOptions(opts, secretOpts);
         super(ServiceIntegration.__pulumiType, name, resourceInputs, opts);
     }
 }

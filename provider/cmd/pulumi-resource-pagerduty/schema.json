@@ -8690,7 +8690,8 @@
                 },
                 "integrationKey": {
                     "type": "string",
-                    "description": "(Deprecated) This is the unique key used to route events to this integration when received via the PagerDuty Events API.\n"
+                    "description": "(Deprecated) This is the unique key used to route events to this integration when received via the PagerDuty Events API.\n",
+                    "secret": true
                 },
                 "name": {
                     "type": "string",
@@ -8754,7 +8755,8 @@
                 },
                 "integrationKey": {
                     "type": "string",
-                    "description": "(Deprecated) This is the unique key used to route events to this integration when received via the PagerDuty Events API.\n"
+                    "description": "(Deprecated) This is the unique key used to route events to this integration when received via the PagerDuty Events API.\n",
+                    "secret": true
                 },
                 "name": {
                     "type": "string",
@@ -8817,7 +8819,8 @@
                     },
                     "integrationKey": {
                         "type": "string",
-                        "description": "(Deprecated) This is the unique key used to route events to this integration when received via the PagerDuty Events API.\n"
+                        "description": "(Deprecated) This is the unique key used to route events to this integration when received via the PagerDuty Events API.\n",
+                        "secret": true
                     },
                     "name": {
                         "type": "string",

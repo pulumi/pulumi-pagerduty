@@ -139,8 +139,8 @@ def get_event_orchestration_global_cache_variable(event_orchestration: Optional[
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'))
 def get_event_orchestration_global_cache_variable_output(event_orchestration: pulumi.Input[Optional[_builtins.str]] = None,
-                                                         id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                         name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                                         id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                         name: pulumi.Input[Optional[_builtins.str]] = None,
                                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEventOrchestrationGlobalCacheVariableResult]:
     """
     Use this data source to get information about a specific [Cache Variable](https://support.pagerduty.com/docs/event-orchestration-variables) for a Global Event Orchestration.

@@ -143,7 +143,7 @@ def get_alert_grouping_setting(config: Optional[Union['GetAlertGroupingSettingCo
         name=pulumi.get(__ret__, 'name'),
         services=pulumi.get(__ret__, 'services'),
         type=pulumi.get(__ret__, 'type'))
-def get_alert_grouping_setting_output(config: pulumi.Input[Optional[Optional[Union['GetAlertGroupingSettingConfigArgs', 'GetAlertGroupingSettingConfigArgsDict', 'outputs.GetAlertGroupingSettingConfigResult']]]] = None,
+def get_alert_grouping_setting_output(config: pulumi.Input[Optional[Union['GetAlertGroupingSettingConfigArgs', 'GetAlertGroupingSettingConfigArgsDict', 'outputs.GetAlertGroupingSettingConfigResult']]] = None,
                                       name: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAlertGroupingSettingResult]:
     """

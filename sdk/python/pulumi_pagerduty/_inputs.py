@@ -11669,23 +11669,23 @@ class WebhookSubscriptionFilterArgs:
 
 
 class GetAlertGroupingSettingConfigArgsDict(TypedDict):
-    aggregate: _builtins.str
+    aggregate: pulumi.Input[_builtins.str]
     """
     One of `any` or `all`. This setting is only required and applies when `type` is set to `content_based` or `content_based_intelligent`. Group alerts based on one or all of `fields` value(s).
     """
-    fields: Sequence[_builtins.str]
+    fields: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Alerts will be grouped together if the content of these fields match. This setting is only required and applies when `type` is set to `content_based` or `content_based_intelligent`.
     """
-    iag_fields: Sequence[_builtins.str]
+    iag_fields: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     An array of strings which represent the iag fields with which to intelligently group against.
     """
-    time_window: _builtins.int
+    time_window: pulumi.Input[_builtins.int]
     """
     The maximum amount of time allowed between Alerts. This setting applies only when `type` is set to `intelligent`, `content_based`, `content_based_intelligent`. Value must be between `300` and `3600` or exactly `86400` (86400 is supported only for `content_based` alert grouping). Any Alerts arriving greater than `time_window` seconds apart will not be grouped together. This is a rolling time window and is counted from the most recently grouped alert. The window is extended every time a new alert is added to the group, up to 24 hours. To use the recommended time window leave this value unset or set it to `null`.
     """
-    timeout: _builtins.int
+    timeout: pulumi.Input[_builtins.int]
     """
     The duration in minutes within which to automatically group incoming alerts. This setting is only required and applies when `type` is set to `time`. To continue grouping alerts until the incident is resolved leave this value unset or set it to `null`.
     """
@@ -11693,17 +11693,17 @@ class GetAlertGroupingSettingConfigArgsDict(TypedDict):
 @pulumi.input_type
 class GetAlertGroupingSettingConfigArgs:
     def __init__(__self__, *,
-                 aggregate: _builtins.str,
-                 fields: Sequence[_builtins.str],
-                 iag_fields: Sequence[_builtins.str],
-                 time_window: _builtins.int,
-                 timeout: _builtins.int):
+                 aggregate: pulumi.Input[_builtins.str],
+                 fields: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 iag_fields: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 time_window: pulumi.Input[_builtins.int],
+                 timeout: pulumi.Input[_builtins.int]):
         """
-        :param _builtins.str aggregate: One of `any` or `all`. This setting is only required and applies when `type` is set to `content_based` or `content_based_intelligent`. Group alerts based on one or all of `fields` value(s).
-        :param Sequence[_builtins.str] fields: Alerts will be grouped together if the content of these fields match. This setting is only required and applies when `type` is set to `content_based` or `content_based_intelligent`.
-        :param Sequence[_builtins.str] iag_fields: An array of strings which represent the iag fields with which to intelligently group against.
-        :param _builtins.int time_window: The maximum amount of time allowed between Alerts. This setting applies only when `type` is set to `intelligent`, `content_based`, `content_based_intelligent`. Value must be between `300` and `3600` or exactly `86400` (86400 is supported only for `content_based` alert grouping). Any Alerts arriving greater than `time_window` seconds apart will not be grouped together. This is a rolling time window and is counted from the most recently grouped alert. The window is extended every time a new alert is added to the group, up to 24 hours. To use the recommended time window leave this value unset or set it to `null`.
-        :param _builtins.int timeout: The duration in minutes within which to automatically group incoming alerts. This setting is only required and applies when `type` is set to `time`. To continue grouping alerts until the incident is resolved leave this value unset or set it to `null`.
+        :param pulumi.Input[_builtins.str] aggregate: One of `any` or `all`. This setting is only required and applies when `type` is set to `content_based` or `content_based_intelligent`. Group alerts based on one or all of `fields` value(s).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fields: Alerts will be grouped together if the content of these fields match. This setting is only required and applies when `type` is set to `content_based` or `content_based_intelligent`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] iag_fields: An array of strings which represent the iag fields with which to intelligently group against.
+        :param pulumi.Input[_builtins.int] time_window: The maximum amount of time allowed between Alerts. This setting applies only when `type` is set to `intelligent`, `content_based`, `content_based_intelligent`. Value must be between `300` and `3600` or exactly `86400` (86400 is supported only for `content_based` alert grouping). Any Alerts arriving greater than `time_window` seconds apart will not be grouped together. This is a rolling time window and is counted from the most recently grouped alert. The window is extended every time a new alert is added to the group, up to 24 hours. To use the recommended time window leave this value unset or set it to `null`.
+        :param pulumi.Input[_builtins.int] timeout: The duration in minutes within which to automatically group incoming alerts. This setting is only required and applies when `type` is set to `time`. To continue grouping alerts until the incident is resolved leave this value unset or set it to `null`.
         """
         pulumi.set(__self__, "aggregate", aggregate)
         pulumi.set(__self__, "fields", fields)
@@ -11713,72 +11713,72 @@ class GetAlertGroupingSettingConfigArgs:
 
     @_builtins.property
     @pulumi.getter
-    def aggregate(self) -> _builtins.str:
+    def aggregate(self) -> pulumi.Input[_builtins.str]:
         """
         One of `any` or `all`. This setting is only required and applies when `type` is set to `content_based` or `content_based_intelligent`. Group alerts based on one or all of `fields` value(s).
         """
         return pulumi.get(self, "aggregate")
 
     @aggregate.setter
-    def aggregate(self, value: _builtins.str):
+    def aggregate(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "aggregate", value)
 
     @_builtins.property
     @pulumi.getter
-    def fields(self) -> Sequence[_builtins.str]:
+    def fields(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Alerts will be grouped together if the content of these fields match. This setting is only required and applies when `type` is set to `content_based` or `content_based_intelligent`.
         """
         return pulumi.get(self, "fields")
 
     @fields.setter
-    def fields(self, value: Sequence[_builtins.str]):
+    def fields(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "fields", value)
 
     @_builtins.property
     @pulumi.getter(name="iagFields")
-    def iag_fields(self) -> Sequence[_builtins.str]:
+    def iag_fields(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         An array of strings which represent the iag fields with which to intelligently group against.
         """
         return pulumi.get(self, "iag_fields")
 
     @iag_fields.setter
-    def iag_fields(self, value: Sequence[_builtins.str]):
+    def iag_fields(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "iag_fields", value)
 
     @_builtins.property
     @pulumi.getter(name="timeWindow")
-    def time_window(self) -> _builtins.int:
+    def time_window(self) -> pulumi.Input[_builtins.int]:
         """
         The maximum amount of time allowed between Alerts. This setting applies only when `type` is set to `intelligent`, `content_based`, `content_based_intelligent`. Value must be between `300` and `3600` or exactly `86400` (86400 is supported only for `content_based` alert grouping). Any Alerts arriving greater than `time_window` seconds apart will not be grouped together. This is a rolling time window and is counted from the most recently grouped alert. The window is extended every time a new alert is added to the group, up to 24 hours. To use the recommended time window leave this value unset or set it to `null`.
         """
         return pulumi.get(self, "time_window")
 
     @time_window.setter
-    def time_window(self, value: _builtins.int):
+    def time_window(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "time_window", value)
 
     @_builtins.property
     @pulumi.getter
-    def timeout(self) -> _builtins.int:
+    def timeout(self) -> pulumi.Input[_builtins.int]:
         """
         The duration in minutes within which to automatically group incoming alerts. This setting is only required and applies when `type` is set to `time`. To continue grouping alerts until the incident is resolved leave this value unset or set it to `null`.
         """
         return pulumi.get(self, "timeout")
 
     @timeout.setter
-    def timeout(self, value: _builtins.int):
+    def timeout(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "timeout", value)
 
 
 class GetEventOrchestrationIntegrationDetailArgsDict(TypedDict):
-    id: _builtins.str
+    id: pulumi.Input[_builtins.str]
     """
     ID of the integration
     """
-    label: _builtins.str
-    parameters: Sequence['GetEventOrchestrationIntegrationDetailParameterArgsDict']
+    label: pulumi.Input[_builtins.str]
+    parameters: pulumi.Input[Sequence[pulumi.Input['GetEventOrchestrationIntegrationDetailParameterArgsDict']]]
     """
     A single-item list containing a parameter object describing the integration
     """
@@ -11786,12 +11786,12 @@ class GetEventOrchestrationIntegrationDetailArgsDict(TypedDict):
 @pulumi.input_type
 class GetEventOrchestrationIntegrationDetailArgs:
     def __init__(__self__, *,
-                 id: _builtins.str,
-                 label: _builtins.str,
-                 parameters: Sequence['GetEventOrchestrationIntegrationDetailParameterArgs']):
+                 id: pulumi.Input[_builtins.str],
+                 label: pulumi.Input[_builtins.str],
+                 parameters: pulumi.Input[Sequence[pulumi.Input['GetEventOrchestrationIntegrationDetailParameterArgs']]]):
         """
-        :param _builtins.str id: ID of the integration
-        :param Sequence['GetEventOrchestrationIntegrationDetailParameterArgs'] parameters: A single-item list containing a parameter object describing the integration
+        :param pulumi.Input[_builtins.str] id: ID of the integration
+        :param pulumi.Input[Sequence[pulumi.Input['GetEventOrchestrationIntegrationDetailParameterArgs']]] parameters: A single-item list containing a parameter object describing the integration
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "label", label)
@@ -11799,44 +11799,44 @@ class GetEventOrchestrationIntegrationDetailArgs:
 
     @_builtins.property
     @pulumi.getter
-    def id(self) -> _builtins.str:
+    def id(self) -> pulumi.Input[_builtins.str]:
         """
         ID of the integration
         """
         return pulumi.get(self, "id")
 
     @id.setter
-    def id(self, value: _builtins.str):
+    def id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
-    def label(self) -> _builtins.str:
+    def label(self) -> pulumi.Input[_builtins.str]:
         return pulumi.get(self, "label")
 
     @label.setter
-    def label(self, value: _builtins.str):
+    def label(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "label", value)
 
     @_builtins.property
     @pulumi.getter
-    def parameters(self) -> Sequence['GetEventOrchestrationIntegrationDetailParameterArgs']:
+    def parameters(self) -> pulumi.Input[Sequence[pulumi.Input['GetEventOrchestrationIntegrationDetailParameterArgs']]]:
         """
         A single-item list containing a parameter object describing the integration
         """
         return pulumi.get(self, "parameters")
 
     @parameters.setter
-    def parameters(self, value: Sequence['GetEventOrchestrationIntegrationDetailParameterArgs']):
+    def parameters(self, value: pulumi.Input[Sequence[pulumi.Input['GetEventOrchestrationIntegrationDetailParameterArgs']]]):
         pulumi.set(self, "parameters", value)
 
 
 class GetEventOrchestrationIntegrationDetailParameterArgsDict(TypedDict):
-    routing_key: _builtins.str
+    routing_key: pulumi.Input[_builtins.str]
     """
     Routing key that routes to this Orchestration.
     """
-    type: _builtins.str
+    type: pulumi.Input[_builtins.str]
     """
     Type of the routing key. `global` is the default type.
     """
@@ -11844,37 +11844,37 @@ class GetEventOrchestrationIntegrationDetailParameterArgsDict(TypedDict):
 @pulumi.input_type
 class GetEventOrchestrationIntegrationDetailParameterArgs:
     def __init__(__self__, *,
-                 routing_key: _builtins.str,
-                 type: _builtins.str):
+                 routing_key: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
         """
-        :param _builtins.str routing_key: Routing key that routes to this Orchestration.
-        :param _builtins.str type: Type of the routing key. `global` is the default type.
+        :param pulumi.Input[_builtins.str] routing_key: Routing key that routes to this Orchestration.
+        :param pulumi.Input[_builtins.str] type: Type of the routing key. `global` is the default type.
         """
         pulumi.set(__self__, "routing_key", routing_key)
         pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter(name="routingKey")
-    def routing_key(self) -> _builtins.str:
+    def routing_key(self) -> pulumi.Input[_builtins.str]:
         """
         Routing key that routes to this Orchestration.
         """
         return pulumi.get(self, "routing_key")
 
     @routing_key.setter
-    def routing_key(self, value: _builtins.str):
+    def routing_key(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "routing_key", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> _builtins.str:
+    def type(self) -> pulumi.Input[_builtins.str]:
         """
         Type of the routing key. `global` is the default type.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: _builtins.str):
+    def type(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "type", value)
 
 

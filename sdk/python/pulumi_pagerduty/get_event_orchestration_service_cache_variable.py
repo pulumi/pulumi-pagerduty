@@ -158,8 +158,8 @@ def get_event_orchestration_service_cache_variable(id: Optional[_builtins.str] =
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
         service=pulumi.get(__ret__, 'service'))
-def get_event_orchestration_service_cache_variable_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                                          name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_event_orchestration_service_cache_variable_output(id: pulumi.Input[Optional[_builtins.str]] = None,
+                                                          name: pulumi.Input[Optional[_builtins.str]] = None,
                                                           service: pulumi.Input[Optional[_builtins.str]] = None,
                                                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetEventOrchestrationServiceCacheVariableResult]:
     """
